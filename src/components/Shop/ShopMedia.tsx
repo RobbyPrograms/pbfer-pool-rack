@@ -6,7 +6,10 @@ import type { ShopColor } from "@/lib/shop-colors";
 import styles from "./ShopMedia.module.css";
 
 export function ShopMedia({ color }: { color: ShopColor }) {
-  const photos = color.photos.map((id, index) => ({ id, alt: `${color.placeholder ? "Placeholder" : color.name} TrueRack product view ${index + 1}` }));
+  const photos = color.photos.map((id, index) => ({
+    id,
+    alt: `${color.hasColorPhoto ? color.displayName + " TrueRack" : "TrueRack product reference"} product view ${index + 1}`,
+  }));
   const [selected, setSelected] = useState(0);
   const photo = photos[selected];
 

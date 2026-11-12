@@ -18,26 +18,16 @@ function load(path, dependencies = {}) {
 
 const customization = load('src/lib/customization.ts');
 const colors = load('src/lib/shop-colors.ts');
-const calls = [], uploads = [], removed = [];
-let storageReady = true, paymentFails = false;
-const storage = {
-  getBucket: async () => ({ data: { public: false } }),
-  from: () => ({
-    upload: async (path, bytes) => { uploads.push({ path, bytes }); return { error: null }; },
-    remove: async paths => { removed.push(...paths); return { error: null }; },
-  }),
-};
+const calls = [];
 const route = load('src/app/api/checkout/route.ts', {
   '@/lib/brand': { BRAND: { priceCents: 4999 } },
   '@/lib/shop-colors': colors,
   '@/lib/customization': customization,
   '@/lib/rate-limit': { clientKey: () => 'test', rateLimit: () => true },
-  '@/lib/supabase/admin': { getSupabaseAdmin: () => storageReady ? { storage } : null },
   '@/lib/square': {
     getSquareConfig: () => ({ ready: true, locationId: 'test-location' }),
     squareFetch: async (_, init) => {
       calls.push(JSON.parse(init.body));
-      if (paymentFails) throw new Error('payment failed');
       return { payment_link: { url: 'https://example.test/checkout' } };
     },
   },
@@ -96,7 +86,31 @@ test('custom name stores name/font and charges 59.99', async () => {
   assert.equal(item.base_price_money.amount, 5999);
   assert.match(item.note, /Maverick.*Industry Bold/);
 });
-test('custom checkout rejects missing choice, blank name, unknown font, and missing logo', async () => {
+test('cart checkout preserves standard and individually customized lines with server pricing', async () => {
+  const result = await route.POST(json({ items: [
+    { color: 'Black', quantity: 2, kind: 'standard' },
+    { color: 'Green', quantity: 1, kind: 'name', name: 'Maverick', font: 'industry-bold' },
+    { color: 'Black', quantity: 1, kind: 'name', name: 'Ace', font: 'industry-book' },
+  ] }));
+  assert.equal(result.status, 200);
+  const items = calls.at(-1).order.line_items;
+  assert.equal(items.length, 3);
+  assert.equal(items.find(item => item.metadata.customization === 'none').base_price_money.amount, 4999);
+  const nameLines = items.filter(item => item.metadata.customization === 'name');
+  assert.equal(nameLines.length, 2);
+  assert.equal(nameLines.find(item => item.metadata.name === 'Maverick').base_price_money.amount, 5999);
+  assert.match(nameLines.find(item => item.metadata.name === 'Ace').note, /Industry Book/);
+});
+test('cart checkout rejects invalid entries and totals above the rack limit', async () => {
+  for (const items of [
+    [],
+    [{ color: 'Unknown', quantity: 1, kind: 'standard' }],
+    [{ color: 'Black', quantity: 1, kind: 'custom' }],
+    [{ color: 'Black', quantity: 1, kind: 'name', name: 'Ace', font: 'fake' }],
+    [{ color: 'Black', quantity: 100, kind: 'standard' }, { color: 'Green', quantity: 1, kind: 'standard' }],
+  ]) assert.equal((await route.POST(json({ items }))).status, 400);
+});
+test('custom checkout rejects missing choice, invalid name/font, and logo requests', async () => {
   for (const body of [
     { variant: 'custom' },
     { variant: 'custom', kind: 'name', name: ' ', font: 'industry-bold' },
@@ -109,30 +123,13 @@ test('checkout rejects invalid variants, quantities, and colors', async () => {
     assert.equal((await route.POST(json(body))).status, 400);
   }
 });
-test('logo checkout rejects disguised and oversized files', async () => {
+test('logo checkout rejects uploaded artwork', async () => {
   assert.equal((await route.POST(logo(new File(['not a png'], 'logo.png', { type: 'image/png' })))).status, 400);
-  assert.equal((await route.POST(logo(new File([new Uint8Array(customization.MAX_LOGO_BYTES + 1)], 'logo.pdf')))).status, 400);
 });
-test('logo upload saves artwork and attaches its private storage path', async () => {
-  assert.equal((await route.POST(logo(new File(['%PDF-1.7 test'], 'logo.pdf', { type: 'application/pdf' })))).status, 200);
-  assert.match(uploads.at(-1).path, /^[a-f0-9-]+\.pdf$/);
-  const item = calls.at(-1).order.line_items[0];
-  assert.match(item.note, /custom-logos/);
-  assert.equal(item.base_price_money.amount, 5999);
-  assert.ok(item.metadata.artwork_path);
-});
-test('logo checkout stops when storage is unavailable', async () => {
-  storageReady = false;
+test('logo checkout requires approval before creating a payment link', async () => {
   const before = calls.length;
   const result = await route.POST(logo(new File(['%PDF-1.7 test'], 'logo.pdf')));
-  storageReady = true;
-  assert.equal(result.status, 503);
+  assert.equal(result.status, 400);
+  assert.match((await result.json()).error, /approved/);
   assert.equal(calls.length, before);
-});
-test('failed payment link creation removes the newly uploaded logo', async () => {
-  paymentFails = true;
-  const result = await route.POST(logo(new File(['%PDF-1.7 test'], 'logo.pdf')));
-  paymentFails = false;
-  assert.equal(result.status, 502);
-  assert.equal(removed.at(-1), uploads.at(-1).path);
 });

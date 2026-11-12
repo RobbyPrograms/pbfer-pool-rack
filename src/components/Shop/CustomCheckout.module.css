@@ -7,9 +7,6 @@
 .summary { margin-top: 1rem; color: var(--paper-mute); }
 .dialog form { margin-top: 1.5rem; }
 .dialog legend { font-weight: 600; }
-.choices { display: flex; gap: 2rem; margin-block: 1rem; }
-.choices label { display: flex; gap: .6rem; align-items: center; font-size: 1.2rem; }
-.choices input { accent-color: var(--ember); }
 .fields { display: grid; gap: 1rem; margin-block: 1.5rem; }
 .fields label { display: flex; flex-direction: column; gap: .5rem; }
 .fields input, .fields select { width: 100%; min-width: 0; background: var(--ink-raised); color: var(--paper); border: 1px solid var(--ink-line); padding: .75rem; }
@@ -25,5 +22,4 @@
 .assignment input { accent-color: var(--ember); }
 .rackDesign { border: 1px solid var(--ink-line); padding: 1rem; margin-bottom: 1.25rem; }
 .rackDesign legend { padding-inline: .5rem; color: var(--paper); }
-.fileName { overflow-wrap: anywhere; font-size: .875rem; color: var(--paper); }
 .orderColors { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .75rem; font-size: .875rem; color: var(--paper-mute); }

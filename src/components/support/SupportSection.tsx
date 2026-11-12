@@ -63,7 +63,7 @@ export function SupportSection() {
         </div>
         <div className={styles.faq}>
           <p className={styles.eyebrow}>Common Questions</p><h3 className="display">Frequently Asked Questions.</h3>
-          <div className={styles.answers}>{questions.map((item) => <details key={item.question}><summary>{item.question}<span aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>
+          <div className={styles.answers}>{questions.map((item) => <details key={item.question}><summary>{item.question}<span aria-hidden="true" /></summary>{"sections" in item ? <div className={styles.answerSections}>{item.sections.map(({ heading, paragraph }) => <section key={heading}><h4>{heading}</h4><p>{paragraph}</p></section>)}</div> : <p>{item.answer}</p>}{"video" in item && <video className={styles.demoVideo} src={item.video} controls playsInline preload="metadata" aria-label="How to use TrueRack: positioning, racking the balls, and removal" />}</details>)}</div>
         </div>
       </div>
       {chatCategory && <SupportChat key={chatCategory.id} category={chatCategory} onClose={() => setChatCategory(null)} onContact={contactPayton} />}
