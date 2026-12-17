@@ -1,25 +1,9 @@
 .priceNote { margin-top: .3rem; font-size: .875rem; color: #fff; font-weight: 600; }
-.personalization { width: 100%; max-width: 34rem; }
-.personalization legend { margin-bottom: .75rem; font-weight: 700; }
-.personalizationOptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
-.personalizationOptions button { display: grid; gap: .3rem; min-width: 0; padding: 1rem; border: 1px solid var(--ink-line); background: var(--ink-raised); color: var(--paper); text-align: left; }
-.personalizationOptions button[aria-pressed="true"] { border-color: var(--ember); box-shadow: inset 0 0 0 1px var(--ember); }
-.personalizationOptions button strong { font-size: 1rem; }
-.personalizationOptions button span { color: var(--paper-mute); font-size: .8rem; }
-.personalizationOptions button span:last-child { color: var(--paper); font-size: .9rem; font-weight: 700; }
-.personalizationOptions button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-.logoOption { display: grid; gap: .45rem; margin-top: .9rem; padding: 1rem; border-left: 3px solid var(--ember); background: var(--ink-raised); }
-.logoOption h3 { font-weight: 700; }
-.logoOption p { color: var(--paper-mute); font-size: .875rem; line-height: 1.55; }
-.logoOption strong { color: var(--paper); }
 .selectionReview { width: min(100%, 27rem); padding: 1rem; border: 1px solid var(--ink-line); background: var(--ink-raised); }
 .selectionTitle { font-weight: 700; }
 .selectionReview ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; margin-top: .5rem; }
 .selectionReview li { color: var(--paper); font-size: .875rem; }
 .selectionHelp { margin-top: .65rem; color: var(--paper-mute); font-size: .8rem; line-height: 1.45; }
-.design { margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--ink-line); }
-.design p { overflow-wrap: anywhere; }
-.design button { margin-top: .6rem; color: var(--paper); text-decoration: underline; text-underline-offset: .25rem; }
 .checkout {
   display: flex;
   align-items: center;
@@ -53,11 +37,3 @@
 .quantityInput::-webkit-inner-spin-button, .quantityInput::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .quantityControl:focus-within { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember); }
 .quantityControl button:focus-visible, .quantityInput:focus-visible { outline: 2px solid var(--ember); outline-offset: -3px; }
-.colorAssignment { margin-top: 1rem; }
-.colorModes, .rackTabs { display: flex; flex-wrap: wrap; gap: .5rem; }
-.colorModes button, .rackTabs button { padding: .5rem .75rem; border: 1px solid var(--ink-line); border-radius: .4rem; color: var(--paper); font-size: .875rem; }
-.colorModes button[aria-pressed="true"], .rackTabs button[aria-pressed="true"] { border-color: var(--ember); box-shadow: inset 0 0 0 1px var(--ember); }
-.rackTabs { margin-top: .75rem; }
-.rackTabs button { display: inline-flex; align-items: center; gap: .4rem; }
-.rackTabs span { width: .8rem; height: .8rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / 30%); }
-.colorModes button:focus-visible, .rackTabs button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
