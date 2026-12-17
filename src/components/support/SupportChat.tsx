@@ -64,7 +64,7 @@ export function SupportChat({ category, onClose, onContact }: {
       setNeedsContact(Boolean(result.contactPayton));
     } catch (err) {
       if (dialog.current?.open) {
-        setError(request.signal.aborted ? "The request timed out. Please try again or contact Payton." : err instanceof Error ? err.message : SUPPORT_CONFIG.unavailable);
+        setError(request.signal.aborted ? "The request timed out. Please try again or contact Built True." : err instanceof Error ? err.message : SUPPORT_CONFIG.unavailable);
         setFailed(question);
         setInput(question);
         setNeedsContact(true);
@@ -91,12 +91,12 @@ export function SupportChat({ category, onClose, onContact }: {
       {availability === "checking" && <p className={styles.notice} role="status">Checking chat availability…</p>}
       {availability === "unavailable" && <p className={styles.notice} role="status">{SUPPORT_CONFIG.unavailable}</p>}
       {error && <p className={styles.error} role="alert">{error}</p>}
-      {limitReached && <p className={styles.notice}>This chat has reached its limit. Contact Payton to continue.</p>}
+      {limitReached && <p className={styles.notice}>This chat has reached its limit. Contact Built True to continue.</p>}
       <div ref={end} />
     </div>
     <div className={styles.footer}>
       {needsContact && <p className={styles.help}>Need personal help? Your category and conversation will be copied into the contact form.</p>}
-      <button type="button" className={styles.contact} onClick={() => onContact([...messages, ...(pending || failed ? [{ role: "user" as const, content: pending || failed }] : [])])}>Contact Payton</button>
+      <button type="button" className={styles.contact} onClick={() => onContact([...messages, ...(pending || failed ? [{ role: "user" as const, content: pending || failed }] : [])])}>Contact Built<span className={styles.contactTrue}>True</span></button>
       <form onSubmit={send} className={styles.composer}>
         <label htmlFor="support-question" className={styles.srOnly}>Your question</label>
         <textarea ref={field} id="support-question" value={input} onChange={(event) => setInput(event.target.value)} maxLength={SUPPORT_CONFIG.limits.messageChars} rows={2} placeholder="How can we help?" disabled={loading || availability !== "available" || limitReached} required />

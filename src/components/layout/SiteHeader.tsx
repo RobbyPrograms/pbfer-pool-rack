@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useEasterEgg } from "@/components/easter-egg/ShopTalk";
+import { useCart } from "@/components/cart/CartProvider";
 
 const TABS = [
   { href: "/#home", label: "Home" },
@@ -17,6 +18,7 @@ const TABS = [
 
 export function SiteHeader() {
   const { bumpLogo } = useEasterEgg();
+  const { totalQuantity } = useCart();
   const [open, setOpen] = useState(false);
 
   return (
@@ -40,18 +42,12 @@ export function SiteHeader() {
             priority
           />
         </Link>
-        <nav className="hidden min-w-0 flex-1 items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-paper lg:flex xl:text-sm xl:tracking-[0.14em]">
+        <nav className="hidden min-w-0 flex-1 items-center justify-evenly text-xs font-bold uppercase tracking-[0.12em] text-paper lg:flex xl:text-sm xl:tracking-[0.14em]">
           {TABS.map((tab) => (
             <Link
               key={tab.href}
               href={tab.href}
-              className={`shrink-0 whitespace-nowrap hover:text-paper ${
-                tab.href === "/#home"
-                  ? "ml-8"
-                  : tab.href === "/#support"
-                    ? "mr-8"
-                    : ""
-              }`}
+              className="shrink-0 whitespace-nowrap hover:text-paper"
             >
               {tab.href === "/#why" ? (
                 <span>
@@ -64,8 +60,36 @@ export function SiteHeader() {
               )}
             </Link>
           ))}
+          <Link
+            href="/cart"
+            className="relative grid h-10 w-10 shrink-0 place-items-center text-paper transition-colors hover:text-ember"
+            aria-label={`Cart, ${totalQuantity} ${totalQuantity === 1 ? "rack" : "racks"}`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2.5 3.5h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21.5 8H5.2" />
+              <circle cx="9.5" cy="19.5" r="1" />
+              <circle cx="17.5" cy="19.5" r="1" />
+            </svg>
+            <span aria-hidden="true" className="absolute right-0 top-0 grid min-h-5 min-w-5 place-items-center rounded-full bg-ember px-1 text-[0.65rem] font-bold leading-none text-ink">
+              {totalQuantity}
+            </span>
+          </Link>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-3">
+          <Link
+            href="/cart"
+            className="relative grid h-10 w-10 shrink-0 place-items-center text-paper transition-colors hover:text-ember lg:hidden"
+            aria-label={`Cart, ${totalQuantity} ${totalQuantity === 1 ? "rack" : "racks"}`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2.5 3.5h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21.5 8H5.2" />
+              <circle cx="9.5" cy="19.5" r="1" />
+              <circle cx="17.5" cy="19.5" r="1" />
+            </svg>
+            <span aria-hidden="true" className="absolute right-0 top-0 grid min-h-5 min-w-5 place-items-center rounded-full bg-ember px-1 text-[0.65rem] font-bold leading-none text-ink">
+              {totalQuantity}
+            </span>
+          </Link>
           <button
             type="button"
             className="font-display text-[0.68rem] uppercase tracking-[0.16em] text-paper-mute hover:text-paper lg:hidden"

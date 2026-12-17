@@ -17,12 +17,12 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) return fail("Please use the support chat on this website.", 403);
   if (!rateLimit(`support-chat:${clientKey(request)}`, limits.perMinute, 60_000)) {
-    return fail("You've sent several questions. Please wait a minute, or contact Payton.", 429);
+    return fail("You've sent several questions. Please wait a minute, or contact Built True.", 429);
   }
   let body: { category?: unknown; messages?: unknown };
   try {
     if (!request.headers.get("content-type")?.includes("application/json")) return fail("Invalid chat request.", 400);
-    if (Number(request.headers.get("content-length")) > limits.bodyBytes) return fail("Your conversation is too long. Contact Payton for help.", 413);
+    if (Number(request.headers.get("content-length")) > limits.bodyBytes) return fail("Your conversation is too long. Contact Built True for help.", 413);
     // Bound the stream too; Content-Length is not trustworthy or always present.
     const reader = request.body?.getReader();
     if (!reader) return fail("Enter a question first.", 400);
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > limits.bodyBytes) { await reader.cancel(); return fail("Your conversation is too long. Contact Payton for help.", 413); }
+      if (size > limits.bodyBytes) { await reader.cancel(); return fail("Your conversation is too long. Contact Built True for help.", 413); }
       chunks.push(value);
     }
     body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     if (!message || typeof message !== "object" || message.role !== (index % 2 === 0 ? "user" : "assistant") || typeof message.content !== "string" || !message.content.trim() || message.content.length > (message.role === "user" ? limits.messageChars : 3000)) return fail("Invalid message. Keep questions under 1,000 characters.", 400);
     messages.push({ role: message.role, content: message.content.trim() });
   }
-  if (messages.at(-1)?.role !== "user" || messages.reduce((sum, item) => sum + item.content.length, 0) > limits.totalChars) return fail("This conversation has reached its limit. Contact Payton for more help.", 400);
+  if (messages.at(-1)?.role !== "user" || messages.reduce((sum, item) => sum + item.content.length, 0) > limits.totalChars) return fail("This conversation has reached its limit. Contact Built True for more help.", 400);
   const key = process.env.OPENAI_API_KEY?.trim();
   if (!key) return fail(SUPPORT_CONFIG.unavailable, 503);
   if (!rateLimit("support-chat:global", limits.globalPerHour, 3_600_000)) return fail(SUPPORT_CONFIG.unavailable, 429);
