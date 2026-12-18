@@ -70,11 +70,11 @@ export function ShopCatalog() {
                   const available = slug === "blue";
 
                   const imageSrc = available
-                    ? "/shop/2%20ball%20blue/4.JPG"
+                    ? "/shop/2%20ball%20blue%20upgrade/1.JPG"
                     : `/shop/rack-${color.photos[0]}.webp`;
 
                   const productImage = (
-                    <div className={styles.image}>
+                    <div className={`${styles.image} ${available ? styles.fullImage : ""}`}>
                       <Image
                         src={imageSrc}
                         alt={
@@ -84,6 +84,7 @@ export function ShopCatalog() {
                         }
                         fill
                         sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 100vw"
+                        className={available ? styles.containedImage : ""}
                       />
 
                       {!available && (

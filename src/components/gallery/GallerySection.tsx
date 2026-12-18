@@ -6,9 +6,9 @@ import { useRef, useState } from "react";
 import styles from "./GallerySection.module.css";
 
 const photos = [
-  { image: "/shop/2%20ball%20blue/1.JPG", label: "2-Ball Blue TrueRack", alt: "Close-up product photo of the blue 2-Ball TrueRack on an off-white background" },
-  { image: "/shop/2%20ball%20blue/4.JPG", label: "Blue TrueRack Detail", alt: "Detail photo of the blue 2-Ball TrueRack on an off-white background" },
-  { image: "/shop/2%20ball%20blue/7.JPG", label: "2-Ball Blue Close-Up", alt: "Close-up photo of the blue 2-Ball TrueRack on an off-white background" },
+  { image: "/shop/2%20ball%20blue%20upgrade/1.JPG", label: "2-Ball Blue TrueRack", alt: "Close-up product photo of the blue 2-Ball TrueRack on an off-white background" },
+  { image: "/shop/2%20ball%20blue%20upgrade/4.JPG", label: "Blue TrueRack Detail", alt: "Detail photo of the blue 2-Ball TrueRack on an off-white background" },
+  { image: "/shop/2%20ball%20blue%20upgrade/7.JPG", label: "2-Ball Blue Close-Up", alt: "Close-up photo of the blue 2-Ball TrueRack on an off-white background" },
 ];
 
 export function GallerySection() {

@@ -21,6 +21,9 @@
 .image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
 .image img { object-fit: cover; transition: transform 300ms; }
 .imageLink:hover img { transform: scale(1.025); }
+.fullImage { background: var(--paper); }
+.image .containedImage { object-fit: contain; transition: none; }
+.imageLink:hover .containedImage { transform: none; }
 .comingSoonOverlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8, 10, 10, .72); }
 .comingSoonBadge { padding: .65rem 1rem; border: 1px solid var(--ember); background: var(--ink); color: var(--paper); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .details { padding-top: .85rem; }
