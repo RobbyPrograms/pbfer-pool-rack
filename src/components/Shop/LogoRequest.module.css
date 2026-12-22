@@ -1,0 +1,24 @@
+.dialog { width: min(36rem, calc(100vw - 2rem)); max-height: 90dvh; margin: auto; overflow-y: auto; border: 1px solid var(--ink-line); padding: 1.75rem; background: var(--ink); color: var(--paper); }
+.dialog::backdrop { background: rgb(0 0 0 / 80%); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.top button { padding: .3rem; }
+.dialog h2 { font-size: 2.5rem; line-height: 1.1; }
+.summary { margin-top: 1rem; color: var(--paper-mute); }
+.orderColors { display: grid; gap: .7rem; margin-top: 1.25rem; padding: 1rem; border: 1px solid var(--ember); background: var(--ink-raised); font-size: .875rem; color: var(--paper-mute); }
+.orderHeading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; }
+.orderHeading strong { color: var(--paper); }
+.orderHeading > span { color: var(--paper); font-weight: 600; }
+.orderColors ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1rem; }
+.orderColors li { color: var(--paper); }
+.orderColors > p { font-size: .8rem; }
+.dialog form { margin-top: 1.5rem; }
+.stepTitle { font-size: 1rem; font-weight: 700; }
+.fields { display: grid; gap: 1rem; margin-block: 1.5rem; }
+.fields label { display: flex; flex-direction: column; gap: .5rem; }
+.fields input, .fields textarea { width: 100%; min-width: 0; background: var(--ink-raised); color: var(--paper); border: 1px solid var(--ink-line); padding: .75rem; }
+.fields textarea { resize: vertical; }
+.help { color: var(--paper-mute); font-size: .875rem; margin-block: .75rem 1.25rem; }
+.error { color: #ff9c80; margin-bottom: 1rem; }
+.status { margin-top: 1rem; color: var(--paper-mute); }
+.dialog button:focus-visible, .dialog input:focus-visible, .dialog textarea:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.dialog button:disabled { opacity: .6; cursor: not-allowed; }

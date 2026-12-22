@@ -73,7 +73,7 @@ Without Square keys, Buy Now says Square isn’t wired yet. The rest of the site
 
 ## Supabase
 
-Schema lives in `supabase/migrations`. Tables: `products`, `orders`, `waitlist`.
+Schema lives in `supabase/migrations`. Tables: `products`, `orders`, `waitlist`, `reviews`.
 
 ```bash
 npx supabase login
@@ -82,6 +82,14 @@ npx supabase db push
 ```
 
 Or paste `supabase/migrations/20260923020219_init_schema.sql` into the Supabase SQL editor.
+
+### Customer reviews
+
+The review form stores submissions in the `reviews` table. Apply the review migrations with `npx supabase db push` before accepting reviews. New submissions and their media are private and pending until approved. In Supabase **Table Editor → reviews**, verify the review, then set `approved` to `true` to publish it. The public site only reads approved reviews; customer email addresses are never displayed.
+
+Visitors can read approved reviews in the homepage **Reviews** section. Its **Leave a Review** button opens `/reviews/leave`. Ask customers to submit a review after they have received and tried their rack. Reviews are not automatically verified against orders or emailed to customers.
+
+Customers may attach up to 3 JPG, PNG, or WebP photos (5 MB each) and 1 MP4, WebM, or MOV video (25 MB). Uploads go directly to a private Supabase Storage bucket and are shown only with approved reviews.
 
 ## Deploy
 

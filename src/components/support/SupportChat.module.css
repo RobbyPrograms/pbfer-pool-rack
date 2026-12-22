@@ -15,8 +15,9 @@
 .notice { color: var(--paper-mute); font-size: .95rem; line-height: 1.5; }
 .error { color: #ffb39e; font-size: .95rem; }
 .footer { padding: 1rem 1.25rem; border-top: 1px solid var(--ink-line); flex-shrink: 0; }
-.contact { color: var(--paper); border: 1px solid var(--ember); padding: .6rem 1rem; margin-bottom: .8rem; font-weight: 600; border-radius: .4rem; }
-.contact:hover { background: var(--ink-raised); }
+.contact { color: #fff; background: var(--ember); border: 1px solid var(--ember); padding: .7rem 1.1rem; margin-bottom: .8rem; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.contact:hover { background: #c43b14; }
+.contactTrue { color: #000; }
 .composer { display: flex; align-items: stretch; gap: .65rem; }
 .composer textarea { min-width: 0; flex: 1; max-height: 8rem; resize: vertical; padding: .75rem; border: 1px solid var(--ink-line); border-radius: .5rem; background: var(--ink-raised); color: var(--paper); font: inherit; font-size: 1rem; }
 .composer button { align-self: flex-end; min-height: 2.75rem; padding: .65rem 1rem; background: var(--ember); color: #fff; border-radius: .4rem; font-weight: 600; }

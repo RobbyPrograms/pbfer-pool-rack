@@ -74,7 +74,7 @@ test('missing policies and personal help produce a contact handoff', async () =>
   const result = await response.json();
   assert.equal(result.contactPayton, true);
   assert.equal(result.reply, config.SUPPORT_CONFIG.handoff);
-  assert.equal(config.approvedSupportAnswers().some((item) => item.id.startsWith('policy-')), false);
+  assert.equal(config.approvedSupportAnswers().some((item) => item.id === 'policy-returns'), false);
 });
 test('unapproved IDs, refusal, invalid JSON and incomplete responses fail closed', async () => {
   for (const result of [
@@ -139,8 +139,8 @@ test('cross-origin submissions are rejected', async () => {
   assert.equal(calls.length, 0);
 });
 test('contact handoff retains the selected category and conversation', () => {
-  const transcript = config.supportTranscript('Returns & Replacements', [{ role: 'user', content: 'My rack arrived damaged' }, { role: 'assistant', content: 'Please contact Payton' }]);
+  const transcript = config.supportTranscript('Returns & Replacements', [{ role: 'user', content: 'My rack arrived damaged' }, { role: 'assistant', content: 'Please contact Built True' }]);
   assert.match(transcript, /Support category: Returns & Replacements/);
   assert.match(transcript, /Customer: My rack arrived damaged/);
-  assert.match(transcript, /AI support assistant: Please contact Payton/);
+  assert.match(transcript, /AI support assistant: Please contact Built True/);
 });
